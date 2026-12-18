@@ -1623,8 +1623,7 @@ class ZipExtractorDialog(QDialog):
         else:
             base_arch = os.path.splitext(base_arch)[0]
         self.out_dir = os.path.join(
-            os.path.expanduser("~"), "Downloads", "LeafFlasher",
-            base_arch[:48]
+            os.path.expanduser("~"), "LeafFlasher", base_arch[:48]
         )
 
         self.setWindowTitle("Leaf Flasher — by sid_imp")
@@ -2939,13 +2938,13 @@ class LeafFlasherMainWindow(QMainWindow):
         h2.addWidget(make_info_btn("Extract 1 or More .img from ZIP", lambda anchor: show_info_popup(
             self,
             tr("fg_extract_1_or_more_img_from_zip", "Extract 1 or More .img from ZIP"),
-            tr("fg_reads_a_rom_zip_both_a_b_payload_bin_and_f", "Reads a ROM .zip (payload.bin or Fastboot) and pulls out only the .img files you check straight into Downloads/LeafFlasher."),
+            tr("fg_reads_a_rom_zip_both_a_b_payload_bin_and_f", "Reads a ROM .zip (payload.bin or Fastboot) and pulls out only the .img files you check straight into LeafFlasher or any folder you choose."),
             tr("fg_tap_the_boot_init_boot_quick_button_inside", "Tap boot / init_boot inside the picker to grab root images in one click."),
             anchor=anchor
         )))
         l2.addLayout(h2)
 
-        self.lbl_extract_sub = QLabel("Save boot, init_boot, dtbo… to Downloads/LeafFlasher for KernelSU / Magisk patching")
+        self.lbl_extract_sub = QLabel("Save boot, init_boot, dtbo… to LeafFlasher for KernelSU / Magisk patching")
         self.lbl_extract_sub.setStyleSheet("color: #8CA398; font-size: 12px; font-weight: 600;")
         l2.addWidget(self.lbl_extract_sub)
 
@@ -4308,7 +4307,7 @@ class LeafFlasherMainWindow(QMainWindow):
         for row_w, _, _, _ in self.unpack_worker_rows:
             row_w.setVisible(False)
         out_dir = os.path.join(
-            os.path.expanduser("~"), "Downloads", "LeafFlasher",
+            os.path.expanduser("~"), "LeafFlasher",
             "unpacked_" + os.path.splitext(os.path.basename(p))[0][:40]
         )
         self.rom_unpacked_dir = out_dir
@@ -5878,7 +5877,7 @@ class LeafFlasherMainWindow(QMainWindow):
         self.btn_flash_single.setText(tr("pc_flash_partition", tr("action_start_flashing", "Flash Partition")))
         self.btn_cancel_single.setText(tr("action_cancel", "Cancel"))
         self.lbl_extract_title.setText(tr("ui_extract_1_or_more_img_from_zip", "Extract 1 or more img from zip"))
-        self.lbl_extract_sub.setText(tr("ui_save_boot_init_boot_dtbo_to_downloads_for", "Save boot, init_boot, dtbo… to Downloads/LeafFlasher for KernelSU / Magisk patching"))
+        self.lbl_extract_sub.setText(tr("ui_save_boot_init_boot_dtbo_to_downloads_for", "Save boot, init_boot, dtbo… to LeafFlasher for KernelSU / Magisk patching"))
         self.btn_pick_zip_ex.setText("  " + tr("ui_pick_rom_zip_archive", "Pick ROM .zip Archive"))
 
         self.lbl_sideload_title.setText(tr("ui_adb_sideload", "ADB Sideload"))
